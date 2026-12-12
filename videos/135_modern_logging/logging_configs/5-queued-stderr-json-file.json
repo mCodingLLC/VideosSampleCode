@@ -36,7 +36,7 @@
       "backupCount": 3
     },
     "queue_handler": {
-      "class": "logging.handlers.QueueHandler",
+      "class": "mylogger.ThreadQueueHandler",
       "handlers": [
         "stderr",
         "file_json"
