@@ -1,6 +1,8 @@
+import copy
 import datetime as dt
 import json
 import logging
+import logging.handlers
 from typing import override
 
 LOG_RECORD_BUILTIN_ATTRS = {
@@ -76,3 +78,11 @@ class NonErrorFilter(logging.Filter):
     @override
     def filter(self, record: logging.LogRecord) -> bool | logging.LogRecord:
         return record.levelno <= logging.INFO
+
+
+class ThreadQueueHandler(logging.handlers.QueueHandler):
+    """Queue unchanged records for an in-process listener, not another process."""
+
+    @override
+    def prepare(self, record: logging.LogRecord) -> logging.LogRecord:
+        return copy.copy(record)
