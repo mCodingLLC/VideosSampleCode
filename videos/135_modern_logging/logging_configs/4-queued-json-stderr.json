@@ -24,7 +24,7 @@
       "stream": "ext://sys.stderr"
     },
     "queue_handler": {
-      "class": "logging.handlers.QueueHandler",
+      "class": "mylogger.ThreadQueueHandler",
       "handlers": [
         "stderr"
       ],
